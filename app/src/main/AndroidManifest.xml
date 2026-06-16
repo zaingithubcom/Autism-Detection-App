@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.autismdetectionapp">
+
+    <!-- === CAMERA PERMISSIONS === -->
+    <!-- Required for camera functionality -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Camera hardware features (not required, but good to specify) -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <!-- === STORAGE PERMISSIONS === -->
+    <!-- For Android 12 and below (API 32 and lower) -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- For Android 12 and below - needed for saving camera images -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"
+        tools:ignore="ScopedStorage" />
+
+    <!-- For Android 13+ (API 33 and above) - modern media access -->
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!-- === NETWORK PERMISSIONS === -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Optional: For better network detection -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/asd_logo"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/asd_logo_rounded"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AutismDetectionApp"
+        android:largeHeap="true"
+        android:hardwareAccelerated="true"
+        android:requestLegacyExternalStorage="true"><!-- Required for Android 10 to access external storage -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Get Started Activity -->
+        <activity
+            android:name=".GetStarted"
+            android:exported="true" />
+
+        <!-- Upload Image Activity -->
+        <activity
+            android:name=".UploadImage"
+            android:launchMode="singleTop"
+            android:exported="true" />
+
+        <!-- FileProvider for secure file sharing -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>
